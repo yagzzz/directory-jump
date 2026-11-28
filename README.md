@@ -1,8 +1,12 @@
 # Directory Jump
 
-Directory Jump finds frequently used folders from a local history. It is a GPL-3.0-or-later fork of [autojump](https://github.com/wting/autojump) for Python 3.10 and newer.
+Directory Jump learns the folders you visit and finds a match from a short query. It combines shell integration with an ordinary local history file, so it works without an account or network connection. The project is derived from [autojump](https://github.com/wting/autojump).
 
-## Install and try
+![Directory Jump resolving a project from a short terminal query](docs/screenshots/terminal.png)
+
+## Quick start
+
+Use Python 3.10 or later. From the checked-out repository:
 
 ```sh
 python -m pip install .
@@ -11,30 +15,38 @@ directory-jump --stat
 directory-jump project
 ```
 
-The examples use a POSIX shell. In PowerShell, use `directory-jump --add (Get-Location).Path`. The standalone command prints a matched path. Shell integration is needed to change the calling shell's directory.
+For PowerShell, add the current path with `directory-jump --add (Get-Location).Path`. The standalone command prints the matching path. Shell integration lets the `j` function change the directory of the calling shell.
 
-### Track visits in Bash or Zsh
+## Bash and Zsh integration
 
-Run these in a shell or put them in its startup file:
+Load the integration script from your clone:
 
 ```sh
-# Bash
 source /path/to/directory-jump/bin/autojump.bash
-# Zsh
-source /path/to/directory-jump/bin/autojump.zsh
 ```
 
-Open a project with `cd` once. Next time, use `j project` to jump back. Existing autojump history stays in its original location.
+Zsh users can source `bin/autojump.zsh` instead. Add the relevant line to your shell startup file for automatic tracking. Visit a project with `cd`, then use `j project` to go back.
 
-## Changes from upstream
+| Command | Purpose |
+| --- | --- |
+| `directory-jump --add PATH` | Add a directory or increase its weight. |
+| `directory-jump QUERY` | Print a matching directory. |
+| `directory-jump --stat` | Show the local history and directory weights. |
+| `directory-jump --purge` | Remove paths that no longer exist. |
 
-- Serialize concurrent history updates and replace the history file atomically.
-- Recover a damaged history file from a readable backup and preserve valid rows from partially damaged files.
-- Deduplicate results across matching methods and handle stale completion selections.
-- Install from a Python wheel even when the shell integration is absent.
+## History behavior
 
-See upstream reports [#391](https://github.com/wting/autojump/issues/391), [#593](https://github.com/wting/autojump/issues/593), [#642](https://github.com/wting/autojump/issues/642), [#348](https://github.com/wting/autojump/issues/348) and [#488](https://github.com/wting/autojump/issues/488).
+Directory Jump serializes simultaneous writes, atomically replaces the history file and falls back to a readable backup when the primary data is unusable. It reuses the standard autojump history location. Search ranks consecutive, fuzzy and partial matches and returns each directory once in completion results.
 
-Directory paths are stored locally. See [LICENSE](LICENSE) and [AUTHORS](AUTHORS) for the original license and contributors.
+This release addresses history loss, packaged import failures, duplicate completions and Windows path matching. [Upstream history issue](https://github.com/wting/autojump/issues/391) · [Upstream completion issue](https://github.com/wting/autojump/issues/348)
 
-Source baseline: [ee21082751da](https://github.com/wting/autojump/commit/ee21082751da).
+## Development
+
+```sh
+python -m pip install . pytest mock
+python -m pytest -q tests/unit
+```
+
+The CLI and ranking logic are in `bin/`. The regression tests exercise concurrent updates, backup recovery and matching.
+
+Directory Jump is distributed under GPL-3.0-or-later. [License](LICENSE) · [Upstream authors](AUTHORS)
