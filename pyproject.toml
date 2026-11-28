@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "directory-jump"
+version = "0.1.0"
+description = "A local directory history and fast terminal navigation for Python."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "AUTHORS"]
+keywords = ["cli", "terminal", "directory navigation", "autojump", "shell"]
+
+[project.urls]
+Repository = "https://github.com/yagzzz/directory-jump"
+Upstream = "https://github.com/wting/autojump"
+
+[project.scripts]
+directory-jump = "directory_jump:cli"
+autojump = "directory_jump:cli"
+
+[tool.setuptools]
+package-dir = {"" = "bin"}
+py-modules = ["directory_jump", "autojump_data", "autojump_match", "autojump_utils"]

@@ -1,0 +1,4 @@
+include bin/autojump bin/_j bin/autojump.bash bin/autojump.zsh bin/autojump.fish
+include bin/autojump.sh bin/autojump.tcsh bin/autojump.lua bin/*.bat bin/icon.png
+include install.py uninstall.py docs/autojump.1
+recursive-include tests *.py

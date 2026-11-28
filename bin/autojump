@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+import sys
+
+from directory_jump import cli
+
+sys.exit(cli())
